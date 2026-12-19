@@ -1,4 +1,5 @@
 ---
+import { assetPath, pagePath } from '../lib/site-path';
 import { getCollection } from 'astro:content';
 import { serializeJson } from '../lib/serialize-json';
 interface Props {
@@ -11,18 +12,18 @@ const images = await getCollection('images');
 const portrait = images.find(({ data }) => data.category === 'fashion')!.data;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const sharePath =
-  Astro.url.pathname === '/fashion'
+  Astro.url.pathname === pagePath('/fashion')
     ? '/images/share-fashion.jpg'
     : '/images/share.jpg';
-const image = new URL(sharePath, Astro.site);
+const image = new URL(assetPath(sharePath), Astro.site);
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: profile.data.name,
   description: profile.data.bio,
   jobTitle: 'Commercial and fashion model',
-  url: Astro.site?.href,
-  image: new URL(portrait.src, Astro.site).href,
+  url: new URL(pagePath('/'), Astro.site).href,
+  image: new URL(assetPath(portrait.src), Astro.site).href,
   address: { '@type': 'PostalAddress', addressLocality: profile.data.city },
   ...(profile.data.socials.length
     ? { sameAs: profile.data.socials.map(({ url }) => url) }
@@ -44,7 +45,8 @@ const person = {
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-{Astro.url.pathname === '/404' && (
+{(Astro.url.pathname.endsWith('/404') ||
+  Astro.url.pathname.endsWith('/404/')) && (
   <meta name="robots" content="noindex, follow" />
 )}
 <script type="application/ld+json" set:html={serializeJson(person)} />

@@ -1,4 +1,5 @@
 ---
+import { pagePath } from '../lib/site-path';
 import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Portrait from '../components/Portrait.astro';
@@ -15,7 +16,7 @@ const fashion = (await getEntry('images', 'look-13'))!.data;
 >
   <main id="main" class="split-entry" data-enter>
     <h1 class="sr-only">{profile.data.name} — Commercial and fashion model</h1>
-    <a href="/commercial" class="entry-column entry-commercial">
+    <a href={pagePath('/commercial')} class="entry-column entry-commercial">
       <div class="entry-top">
         <span class="eyebrow">{profile.data.name}</span>
         <span class="entry-index" aria-hidden="true">
@@ -37,7 +38,7 @@ const fashion = (await getEntry('images', 'look-13'))!.data;
         </span>
       </div>
     </a>
-    <a href="/fashion" class="entry-column entry-fashion">
+    <a href={pagePath('/fashion')} class="entry-column entry-fashion">
       <div class="entry-top">
         <span class="entry-index" aria-hidden="true">
           02 / 02

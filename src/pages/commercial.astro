@@ -1,4 +1,5 @@
 ---
+import { pagePath } from '../lib/site-path';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
@@ -33,7 +34,7 @@ const gallerySizes =
         <p class="eyebrow">{copy.kicker}</p>
         <h1 id="commercial-heading">{copy.heading}</h1>
         <p class="commercial-lead">{copy.lead}</p>
-        <a href="/contact" class="button">
+        <a href={pagePath('/contact')} class="button">
           Let’s talk <span aria-hidden="true">↗</span>
         </a>
       </div>
@@ -81,7 +82,7 @@ const gallerySizes =
         ))}
       </div>
       <div class="work-links">
-        <a href="/fashion">
+        <a href={pagePath('/fashion')}>
           Explore fashion <span aria-hidden="true">↗</span>
         </a>
       </div>

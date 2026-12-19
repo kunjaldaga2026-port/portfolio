@@ -1,4 +1,5 @@
 ---
+import { assetPath } from '../lib/site-path';
 import '@fontsource/open-sauce-one/latin-400.css';
 import '@fontsource/open-sauce-one/latin-500.css';
 import '@fontsource/open-sauce-one/latin-700.css';
@@ -26,7 +27,12 @@ const { title, description, theme = 'commercial', entry = false } = Astro.props;
       name="theme-color"
       content={theme === 'fashion' ? '#0E0E0E' : '#F6EFE6'}
     />
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="64x64"
+      href={assetPath('/favicon.png')}
+    />
     <title>{title}</title>
     <Seo title={title} description={description} />
   </head>

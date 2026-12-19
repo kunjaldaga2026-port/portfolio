@@ -1,4 +1,5 @@
 ---
+import { assetPath } from '../lib/site-path';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { serializeJson } from '../lib/serialize-json';
 import '../styles/lightbox.css';
@@ -12,7 +13,7 @@ const photoItem = (imageId: string, shootId: string) => {
   if (!image) throw new Error(`Unknown photo ${imageId} in shoot ${shootId}`);
   return {
     type: 'image' as const,
-    src: image.src,
+    src: assetPath(image.src),
     alt: image.alt,
     width: image.width,
     height: image.height,
@@ -48,7 +49,7 @@ const galleries = images.map(({ data: image }) => ({
   <div class="photo-frame lightbox-media">
     <img
       class="lightbox-image"
-      src={images[0].data.src}
+      src={assetPath(images[0].data.src)}
       alt={images[0].data.alt}
       width={images[0].data.width}
       height={images[0].data.height}

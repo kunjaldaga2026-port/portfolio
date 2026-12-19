@@ -1,4 +1,5 @@
 ---
+import { pagePath } from '../lib/site-path';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
@@ -60,7 +61,7 @@ const clients = await getCollection('clients');
       <div class="comp-clients">
         <h3>Clients</h3>
         <p>{clients.map(({ data }) => data.name).join(' · ')}</p>
-        <a href="/contact">
+        <a href={pagePath('/contact')}>
           Booking enquiries <span aria-hidden="true">↗</span>
         </a>
       </div>

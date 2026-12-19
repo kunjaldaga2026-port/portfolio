@@ -1,4 +1,5 @@
 ---
+import { pagePath } from '../lib/site-path';
 import type { CollectionEntry } from 'astro:content';
 import Measurements from './Measurements.astro';
 interface Props {
@@ -12,13 +13,13 @@ const { profile, fashion = false } = Astro.props;
   {fashion ? (
     <Measurements profile={profile} />
   ) : (
-    <a href="/">
+    <a href={pagePath('/')}>
       {profile.name}
       <span class="footer-role">Commercial &amp; fashion model</span>
     </a>
   )}
   <div class="footer-right">
-    <a href="/contact">
+    <a href={pagePath('/contact')}>
       Booking enquiries <span aria-hidden="true">↗</span>
     </a>
   </div>
