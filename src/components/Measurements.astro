@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props {
+  profile: CollectionEntry<'profile'>['data'];
+  full?: boolean;
+}
+const { profile, full = false } = Astro.props;
+const entries = Object.entries(profile.measurements).filter(
+  ([key]) => full || ['height', 'bust', 'waist', 'hips'].includes(key),
+);
+---
+
+{profile.showMeasurements && (
+  <dl class="measurements">
+    {entries.map(([label, value]) => (
+      <div>
+        <dt>{label}</dt>
+        <dd>{value}</dd>
+      </div>
+    ))}
+  </dl>
+)}

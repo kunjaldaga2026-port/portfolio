@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Measurements from '../components/Measurements.astro';
+import Portrait from '../components/Portrait.astro';
+import '../styles/comp-card.css';
+const [profile] = await getCollection('profile');
+const [site] = await getCollection('site');
+const copy = site.data.compCard;
+const images = (await getCollection('images'))
+  .sort((a, b) => a.data.id.localeCompare(b.data.id))
+  .slice(0, 4);
+const clients = await getCollection('clients');
+---
+
+<Base
+  title={`${profile.data.name} | ${copy.title}`}
+  description={copy.description}
+>
+  <Header profile={profile.data} />
+  <main id="main" class="wrap comp-main" data-enter>
+    <div class="comp-toolbar">
+      <h1>{copy.heading}</h1>
+      <button type="button" class="button" id="download-pdf">
+        Download PDF <span aria-hidden="true">↓</span>
+      </button>
+    </div>
+    <article
+      class="comp-sheet"
+      aria-label={`${profile.data.name} model comp card`}
+    >
+      <div class="comp-name">
+        <h2>{profile.data.name}</h2>
+        <p>
+          {copy.lead}
+          <br />
+          <span>Based in {profile.data.city}</span>
+        </p>
+      </div>
+      <div class="comp-photos">
+        {images.map(({ data: image }, index) => (
+          <Portrait
+            image={image}
+            sizes={
+              index === 0
+                ? '(max-width: 700px) calc(100vw - 80px), (max-width: 857px) calc((100vw - 140px) * .75), 538px'
+                : '(max-width: 700px) calc((100vw - 96px) / 3), (max-width: 857px) calc((100vw - 140px) / 4), 180px'
+            }
+            eager={index === 0}
+          />
+        ))}
+      </div>
+      {profile.data.showMeasurements && (
+        <div class="comp-details">
+          <Measurements profile={profile.data} full />
+        </div>
+      )}
+      <div class="comp-clients">
+        <h3>Clients</h3>
+        <p>{clients.map(({ data }) => data.name).join(' · ')}</p>
+        <a href="/contact">
+          Booking enquiries <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </article>
+  </main>
+  <Footer profile={profile.data} />
+</Base>
+<script>
+  document
+    .querySelector('#download-pdf')
+    ?.addEventListener('click', () => window.print());
+</script>

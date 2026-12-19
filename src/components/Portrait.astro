@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { portraitSrcset } from '../lib/image-urls';
+interface Props {
+  image: CollectionEntry<'images'>['data'];
+  sizes: string;
+  eager?: boolean;
+}
+const { image, sizes, eager = false } = Astro.props;
+---
+
+<div class="photo-frame">
+  <img
+    src={image.src}
+    srcset={portraitSrcset(image.src)}
+    sizes={sizes}
+    alt={image.alt}
+    width={image.width}
+    height={image.height}
+    style={`object-position: ${image.focalPoint.x}% ${image.focalPoint.y}%`}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+  />
+</div>

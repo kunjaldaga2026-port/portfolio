@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Measurements from './Measurements.astro';
+interface Props {
+  profile: CollectionEntry<'profile'>['data'];
+  fashion?: boolean;
+}
+const { profile, fashion = false } = Astro.props;
+---
+
+<footer class:list={['site-footer', 'wrap', { 'fashion-footer': fashion }]}>
+  {fashion ? (
+    <Measurements profile={profile} />
+  ) : (
+    <a href="/">
+      {profile.name}
+      <span class="footer-role">Commercial &amp; fashion model</span>
+    </a>
+  )}
+  <div class="footer-right">
+    <a href="/contact">
+      Booking enquiries <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</footer>

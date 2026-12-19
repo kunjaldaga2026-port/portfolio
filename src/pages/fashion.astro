@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import MediaLightbox from '../components/MediaLightbox.astro';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Portrait from '../components/Portrait.astro';
+import '../styles/fashion.css';
+const [profile] = await getCollection('profile');
+const [site] = await getCollection('site');
+const copy = site.data.fashion;
+const allImages = await getCollection('images');
+const images = allImages
+  .filter(({ data }) => data.category === 'fashion' && data.featured)
+  .sort((a, b) => a.data.id.localeCompare(b.data.id));
+---
+
+<Base
+  title={`${profile.data.name} | ${copy.title}`}
+  description={copy.description}
+  theme="fashion"
+>
+  <Header profile={profile.data} theme="fashion" />
+  <main id="main" class="wrap fashion-main" data-enter>
+    <div class="portfolio-heading">
+      <p class="eyebrow">{copy.kicker}</p>
+      <h1>{copy.heading}</h1>
+    </div>
+    <div class="fashion-grid">
+      {images.map(({ data: image }, index) => (
+        <button
+          type="button"
+          class="fashion-tile"
+          data-lightbox-open
+          data-gallery-index={index}
+          aria-haspopup="dialog"
+        >
+          <Portrait
+            image={image}
+            sizes="(max-width: 700px) calc((100vw - 56px) / 2), (max-width: 767px) calc((100vw - 80px) / 2), (max-width: 1000px) calc((100vw - 96px) / 3), (max-width: 1199px) calc((100vw - 144px) / 3), (max-width: 1280px) calc((100vw - 160px) / 4), 280px"
+            eager={index === 0}
+          />
+          {(image.media?.length ?? 1) > 1 && (
+            <>
+              <span class="tile-media-indicator" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </span>
+              <span class="sr-only">
+                {image.media?.length} items in this shoot
+              </span>
+            </>
+          )}
+          <span class="tile-caption">
+            <span>{image.shootTitle}</span>
+            <span class="tile-number">
+              {String(index + 1).padStart(2, '0')}{' '}
+              <span aria-hidden="true">↗</span>
+            </span>
+          </span>
+        </button>
+      ))}
+    </div>
+    <MediaLightbox images={images} />
+  </main>
+  <Footer profile={profile.data} fashion />
+</Base>

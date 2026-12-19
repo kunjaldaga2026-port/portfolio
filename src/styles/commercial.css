@@ -1,0 +1,156 @@
+.commercial-main {
+  padding-top: 20px;
+}
+.commercial-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 64px;
+  align-items: center;
+}
+.commercial-intro .eyebrow {
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+.commercial-intro h1 {
+  font-size: 60px;
+  max-width: 520px;
+}
+.commercial-lead {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 400px;
+  margin-block: 24px 28px;
+}
+.commercial-portrait {
+  width: 400px;
+  max-width: 100%;
+  aspect-ratio: var(--photo-ratio);
+  border-radius: var(--radius-hero);
+  overflow: hidden;
+  position: relative;
+}
+.commercial-work {
+  margin-top: 52px;
+}
+.commercial-work h2 {
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+.commercial-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.commercial-gallery figure {
+  margin: 0;
+  aspect-ratio: var(--photo-ratio);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+.work-links {
+  display: flex;
+  justify-content: flex-end;
+  gap: 24px;
+  margin-top: 12px;
+  font-size: 12px;
+}
+.work-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+}
+.work-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 1050px) {
+  .commercial-hero {
+    gap: 32px;
+  }
+  .commercial-intro h1 {
+    font-size: 48px;
+  }
+}
+@media (max-width: 767px) {
+  .commercial-main {
+    padding-top: 20px;
+  }
+  .commercial-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .commercial-intro h1 {
+    font-size: 44px;
+    max-width: 100%;
+  }
+  .commercial-intro .button {
+    width: 100%;
+  }
+  .commercial-portrait {
+    order: -1;
+    justify-self: center;
+  }
+  .commercial-work {
+    margin-top: 40px;
+  }
+  .commercial-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.commercial-card {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: inherit;
+  padding: 0;
+  background: var(--surface);
+}
+.commercial-card:focus-visible {
+  outline-offset: -6px;
+}
+.commercial-card img {
+  transition: transform 600ms ease;
+}
+.commercial-card:hover img {
+  transform: scale(1.025);
+}
+.commercial-card-label {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 12px;
+}
+.commercial-card img[src$='/commercial-chaitanya-greens.webp'],
+.lightbox img[src$='/commercial-chaitanya-greens.webp'] {
+  display: block;
+  height: auto;
+  aspect-ratio: 707 / 917;
+  object-fit: cover;
+  object-position: center top;
+  transform: none;
+}
+@media (max-width: 1000px) {
+  .commercial-card:has(img[src$='/commercial-chaitanya-greens.webp']) {
+    .tile-media-indicator {
+      top: 16%;
+      right: 6px;
+      padding: 6px;
+    }
+    .commercial-card-label {
+      left: 6px;
+      bottom: 6px;
+      padding: 4px 8px;
+    }
+  }
+}

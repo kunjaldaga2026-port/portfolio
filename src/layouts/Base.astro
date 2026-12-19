@@ -1,0 +1,39 @@
+---
+import '@fontsource/open-sauce-one/latin-400.css';
+import '@fontsource/open-sauce-one/latin-500.css';
+import '@fontsource/open-sauce-one/latin-700.css';
+import '@fontsource/prata/latin-400.css';
+import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+interface Props {
+  title: string;
+  description: string;
+  theme?: 'commercial' | 'fashion';
+  entry?: boolean;
+}
+const { title, description, theme = 'commercial', entry = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-type="service" data-theme={theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="page-type" content="service" />
+    <meta name="site-kind" content="other" />
+    <meta
+      name="theme-color"
+      content={theme === 'fashion' ? '#0E0E0E' : '#F6EFE6'}
+    />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <title>{title}</title>
+    <Seo title={title} description={description} />
+  </head>
+  <body class:list={[{ 'entry-body': entry }]}>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <slot />
+  </body>
+</html>

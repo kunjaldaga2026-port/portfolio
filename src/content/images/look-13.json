@@ -1,0 +1,17 @@
+{
+  "id": "look-13",
+  "src": "/images/fashion-entry.webp",
+  "alt": "Seated portrait of a woman in an embroidered gold outfit in warm light",
+  "category": "fashion",
+  "shootTitle": "[SHOOT TITLE]",
+  "photographer": "[PHOTOGRAPHER]",
+  "year": "[YEAR]",
+  "featured": false,
+  "width": 1122,
+  "height": 1402,
+  "focalPoint": {
+    "x": 50,
+    "y": 35
+  },
+  "minimumLongEdge": 1402
+}

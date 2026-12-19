@@ -1,0 +1,16 @@
+{
+  "id": "look-12",
+  "src": "/images/commercial-entry.webp",
+  "alt": "Woman in a black top seated at a café table in warm natural light",
+  "category": "commercial",
+  "shootTitle": "[SHOOT TITLE]",
+  "photographer": "[PHOTOGRAPHER]",
+  "year": "[YEAR]",
+  "featured": true,
+  "width": 941,
+  "height": 1672,
+  "focalPoint": {
+    "x": 50,
+    "y": 28
+  }
+}

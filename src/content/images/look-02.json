@@ -1,0 +1,17 @@
+{
+  "id": "look-02",
+  "src": "/images/fashion-shoot-02.webp",
+  "alt": "Portrait in a red embroidered outfit with gold and green bridal jewelry",
+  "category": "fashion",
+  "shootTitle": "The Mordern Muse",
+  "photographer": "[PHOTOGRAPHER]",
+  "year": "[YEAR]",
+  "featured": true,
+  "width": 960,
+  "height": 1280,
+  "focalPoint": {
+    "x": 50,
+    "y": 20
+  },
+  "minimumLongEdge": 1280
+}

@@ -1,0 +1,35 @@
+{
+  "id": "look-03",
+  "src": "/images/fashion-shoot-03-a.webp",
+  "alt": "Two models wearing delicate necklaces and a gold bracelet in warm light",
+  "category": "fashion",
+  "shootTitle": "Sheetal Zaveri",
+  "photographer": "[PHOTOGRAPHER]",
+  "year": "[YEAR]",
+  "featured": true,
+  "width": 1170,
+  "height": 1454,
+  "focalPoint": {
+    "x": 50,
+    "y": 20
+  },
+  "media": [
+    {
+      "type": "instagram",
+      "url": "https://www.instagram.com/reel/DHxaBq4R6z9/"
+    },
+    {
+      "type": "image",
+      "imageId": "look-03"
+    },
+    {
+      "type": "image",
+      "imageId": "look-14"
+    },
+    {
+      "type": "image",
+      "imageId": "look-15"
+    }
+  ],
+  "reelPosterId": "look-16"
+}

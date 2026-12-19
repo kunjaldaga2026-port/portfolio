@@ -1,0 +1,17 @@
+{
+  "name": "Kunjal Daga",
+  "city": "Raipur",
+  "bookingEmail": "kunjaldagawork@gmail.com",
+  "measurements": {
+    "height": "[HEIGHT]",
+    "bust": "[BUST]",
+    "waist": "[WAIST]",
+    "hips": "[HIPS]",
+    "shoe": "[SHOE]",
+    "hair": "[HAIR]",
+    "eyes": "[EYES]"
+  },
+  "showMeasurements": false,
+  "bio": "Commercial and fashion model based in Raipur.",
+  "socials": []
+}

@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props {
+  profile: CollectionEntry<'profile'>['data'];
+  theme?: 'commercial' | 'fashion';
+  commercial?: boolean;
+}
+const { profile, theme = 'commercial', commercial = false } = Astro.props;
+const path = Astro.url.pathname;
+---
+
+<header class="site-header wrap">
+  <a class="wordmark" href="/" aria-label={`${profile.name} — home`}>
+    {profile.name}
+  </a>
+  <nav aria-label="Main navigation">
+    {commercial ? (
+      <a href="#work-heading">Work</a>
+    ) : (
+      <>
+        <a
+          href={theme === 'fashion' ? '/fashion' : '/commercial'}
+          aria-current={
+            path === '/fashion' || path === '/commercial' ? 'page' : undefined
+          }
+        >
+          Work
+        </a>
+        <a
+          href="/contact"
+          aria-current={path === '/contact' ? 'page' : undefined}
+        >
+          Contact
+        </a>
+      </>
+    )}
+  </nav>
+  {commercial && (
+    <a href="/contact" class="button">
+      Book me <span aria-hidden="true">↗</span>
+    </a>
+  )}
+</header>

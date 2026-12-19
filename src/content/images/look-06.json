@@ -1,0 +1,17 @@
+{
+  "id": "look-06",
+  "src": "/images/commercial-grey-blazer.webp",
+  "alt": "Model in a grey blazer and black boots looking over her shoulder among potted palms",
+  "category": "commercial",
+  "shootTitle": "[SHOOT TITLE]",
+  "photographer": "[PHOTOGRAPHER]",
+  "year": "[YEAR]",
+  "featured": true,
+  "width": 956,
+  "height": 1280,
+  "focalPoint": {
+    "x": 52,
+    "y": 50
+  },
+  "minimumLongEdge": 1280
+}

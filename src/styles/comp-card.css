@@ -1,0 +1,197 @@
+.comp-main {
+  padding-top: 20px;
+}
+.comp-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.comp-toolbar h1 {
+  font-size: 40px;
+}
+.comp-sheet {
+  max-width: 794px;
+  margin-inline: auto;
+  padding: 32px;
+  background: var(--commercial-surface-alt);
+}
+.comp-name {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.comp-name h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 56px;
+}
+.comp-name p {
+  font-size: 12px;
+  text-align: right;
+}
+.comp-name p span {
+  color: var(--muted);
+}
+.comp-photos {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  align-items: start;
+  gap: 12px;
+}
+.comp-photos > .photo-frame:first-child {
+  grid-row: span 3;
+}
+.comp-details {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--divider);
+}
+.comp-details .measurements {
+  gap: 20px;
+}
+.comp-clients h3 {
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.comp-clients p {
+  font-size: 12px;
+}
+.comp-clients {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding-top: 12px;
+}
+.comp-clients a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: auto;
+  font-size: 12px;
+}
+.comp-clients a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 700px) {
+  .comp-toolbar h1 {
+    font-size: 30px;
+  }
+  .comp-toolbar .button {
+    gap: 12px;
+    padding-inline: 16px;
+  }
+  .comp-sheet {
+    padding: 20px;
+  }
+  .comp-name {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .comp-name h2 {
+    font-size: 44px;
+  }
+  .comp-name p {
+    text-align: left;
+  }
+  .comp-photos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .comp-photos > .photo-frame:first-child {
+    grid-row: auto;
+    grid-column: 1 / -1;
+  }
+  .comp-details {
+    flex-direction: column;
+  }
+  .comp-clients {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .comp-clients a {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+@page {
+  size: A4;
+  margin: 12mm;
+}
+@media print {
+  html,
+  body {
+    --bg: #fff;
+    --text: #000;
+    --accent: #000;
+    --muted: #333;
+    color-scheme: light;
+    background: #fff !important;
+    color: #000 !important;
+    min-width: 0;
+  }
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .comp-toolbar,
+  .comp-clients a {
+    display: none !important;
+  }
+  .comp-main {
+    width: 186mm;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+  .comp-sheet {
+    padding: 0;
+    background: #fff;
+    break-inside: avoid;
+  }
+  .comp-name {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 6mm;
+  }
+  .comp-name h2 {
+    font-size: 32pt;
+  }
+  .comp-name p {
+    text-align: right;
+    font-size: 9pt;
+  }
+  .comp-photos {
+    grid-template-columns: 3fr 1fr;
+    gap: 3mm;
+  }
+  .comp-photos > .photo-frame:first-child {
+    grid-column: auto;
+    grid-row: span 3;
+  }
+  .comp-details {
+    flex-direction: row;
+    padding-block: 6mm;
+    border-color: #777;
+  }
+  .comp-details .measurements {
+    gap: 4mm;
+  }
+  .comp-details dt,
+  .comp-clients h3,
+  .comp-name p span {
+    color: #333;
+  }
+  .comp-clients {
+    padding-top: 3mm;
+  }
+}

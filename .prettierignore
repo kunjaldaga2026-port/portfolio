@@ -1,0 +1,11 @@
+node_modules
+dist
+.astro
+.legacy
+venv
+.taste-skill
+reports
+package-lock.json
+src/assets
+Kunjal Daga.pdf
+.impeccable

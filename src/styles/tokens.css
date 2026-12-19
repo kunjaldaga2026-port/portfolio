@@ -1,0 +1,21 @@
+:root {
+  --error: #8b261d;
+  --commercial-bg: #f6efe6;
+  --commercial-text: #2b2118;
+  --commercial-surface: #e3d3bf;
+  --commercial-surface-alt: #eadcc9;
+  --commercial-muted: #5b4a3a;
+  --fashion-bg: #0e0e0e;
+  --fashion-text: #f2f2f2;
+  --fashion-muted: #bdbdbd;
+  --fashion-surface: #1a1a1a;
+  --fashion-surface-alt: #2c2c2c;
+  --fashion-divider: #444;
+  --radius-card: 16px;
+  --radius-hero: 24px;
+  --radius-pill: 999px;
+  --max-width: 1280px;
+  --font-body: 'Open Sauce One', sans-serif;
+  --font-display: 'Prata', Georgia, serif;
+  --font-fashion: var(--font-display);
+}

@@ -1,0 +1,31 @@
+{
+  "id": "look-07",
+  "src": "/images/commercial-sumeet-jewellers.webp",
+  "alt": "Model in a purple blouse looking over her shoulder, wearing gold drop earrings beside white flowers",
+  "category": "commercial",
+  "shootTitle": "Summet Jewellers",
+  "photographer": "[PHOTOGRAPHER]",
+  "year": "[YEAR]",
+  "featured": true,
+  "width": 853,
+  "height": 1280,
+  "focalPoint": {
+    "x": 62,
+    "y": 48
+  },
+  "media": [
+    {
+      "type": "instagram",
+      "url": "https://www.instagram.com/reel/Dgu35qKuoEl/"
+    },
+    {
+      "type": "instagram",
+      "url": "https://www.instagram.com/reel/Dg9avHBoBS7/"
+    },
+    {
+      "type": "instagram",
+      "url": "https://www.instagram.com/reel/DffJdxroixo/"
+    }
+  ],
+  "minimumLongEdge": 1280
+}

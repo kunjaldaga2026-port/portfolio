@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+const [profile] = await getCollection('profile');
+const [site] = await getCollection('site');
+const copy = site.data.notFound;
+---
+
+<Base
+  title={`${copy.title} | ${profile.data.name}`}
+  description={copy.description}
+>
+  <Header profile={profile.data} />
+  <main id="main" class="wrap not-found" data-enter>
+    <p class="eyebrow">{copy.kicker}</p>
+    <h1>{copy.heading}</h1>
+    <p>{copy.lead}</p>
+    <a href="/" class="button">
+      Back to portfolio <span aria-hidden="true">↗</span>
+    </a>
+  </main>
+  <Footer profile={profile.data} />
+</Base>
+<style>
+  .not-found {
+    min-height: calc(100svh - 320px);
+    padding-block: 72px;
+  }
+  .not-found h1 {
+    font-size: clamp(44px, 6vw, 80px);
+    margin-block: 24px;
+    max-width: 800px;
+  }
+  .not-found > p {
+    color: var(--muted);
+  }
+  .not-found .button {
+    margin-top: 32px;
+  }
+</style>

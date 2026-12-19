@@ -1,0 +1,16 @@
+{
+  "id": "look-16",
+  "src": "/images/fashion-reel-poster.webp",
+  "alt": "Necklace close-up with whispers of You lettering",
+  "category": "fashion",
+  "shootTitle": "[SHOOT TITLE]",
+  "photographer": "[PHOTOGRAPHER]",
+  "year": "[YEAR]",
+  "featured": false,
+  "width": 1079,
+  "height": 1600,
+  "focalPoint": {
+    "x": 50,
+    "y": 20
+  }
+}

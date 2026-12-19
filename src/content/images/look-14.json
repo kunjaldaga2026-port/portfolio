@@ -1,0 +1,16 @@
+{
+  "id": "look-14",
+  "src": "/images/fashion-shoot-03-b.webp",
+  "alt": "Model wearing a delicate pendant and holding a basket of flowers",
+  "category": "fashion",
+  "shootTitle": "[SHOOT TITLE]",
+  "photographer": "[PHOTOGRAPHER]",
+  "year": "[YEAR]",
+  "featured": false,
+  "width": 1170,
+  "height": 1488,
+  "focalPoint": {
+    "x": 50,
+    "y": 20
+  }
+}

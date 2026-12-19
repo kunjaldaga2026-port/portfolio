@@ -1,0 +1,41 @@
+{
+  "entry": {
+    "description": "Explore the commercial and fashion portfolios of Kunjal Daga, a model based in Raipur.",
+    "commercialLead": "A familiar face. A natural connection.",
+    "fashionLead": "Selected fashion shoots."
+  },
+  "commercial": {
+    "title": "Commercial model",
+    "description": "Explore commercial modeling work by Kunjal Daga, based in Raipur, and enquire about a booking.",
+    "heading": "Natural, warm and easy to direct.",
+    "lead": "Based in Raipur.",
+    "kicker": "Commercial portfolio"
+  },
+  "fashion": {
+    "title": "Fashion model",
+    "description": "View the fashion portfolio and comp card of Kunjal Daga, a model based in Raipur.",
+    "heading": "Selected work",
+    "kicker": "Fashion portfolio"
+  },
+  "compCard": {
+    "title": "Comp card",
+    "description": "View and print Kunjal Daga’s comp card featuring selected portraits.",
+    "heading": "Comp card",
+    "lead": "Commercial & fashion model",
+    "kicker": "At a glance"
+  },
+  "contact": {
+    "title": "Contact",
+    "description": "Enquire about commercial and fashion modeling projects with Kunjal Daga. Share your project, dates and brief through the booking form.",
+    "heading": "Let\u2019s work together.",
+    "lead": "Share your brief, dates and the kind of project you have in mind.",
+    "kicker": "Booking enquiries"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "This page could not be found. Return to the commercial and fashion portfolio.",
+    "heading": "A different direction.",
+    "lead": "This page isn\u2019t here. Find your way back to the portfolio.",
+    "kicker": "404 / Page not found"
+  }
+}

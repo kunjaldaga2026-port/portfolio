@@ -1,0 +1,16 @@
+{
+  "id": "look-15",
+  "src": "/images/fashion-shoot-03-c.webp",
+  "alt": "Close-up of a silver necklace with a red and pearl pendant",
+  "category": "fashion",
+  "shootTitle": "[SHOOT TITLE]",
+  "photographer": "[PHOTOGRAPHER]",
+  "year": "[YEAR]",
+  "featured": false,
+  "width": 1170,
+  "height": 1552,
+  "focalPoint": {
+    "x": 50,
+    "y": 20
+  }
+}

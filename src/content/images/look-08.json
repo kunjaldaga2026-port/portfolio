@@ -1,0 +1,27 @@
+{
+  "id": "look-08",
+  "src": "/images/commercial-chaitanya-business-park.webp",
+  "alt": "Kunjal Daga in a beige blazer seated on a brown sofa at Chaitanya Business Park",
+  "category": "commercial",
+  "shootTitle": "Chaitanya Business Park",
+  "photographer": "[PHOTOGRAPHER]",
+  "year": "[YEAR]",
+  "featured": true,
+  "width": 672,
+  "height": 1451,
+  "focalPoint": {
+    "x": 68,
+    "y": 74
+  },
+  "media": [
+    {
+      "type": "instagram",
+      "url": "https://www.instagram.com/reel/DVyG8GDjOk7/"
+    },
+    {
+      "type": "instagram",
+      "url": "https://www.instagram.com/reel/DWf8h80DFYM/"
+    }
+  ],
+  "source": "assests/WhatsApp Image 2026-12-19 at 14.09.22.jpeg"
+}

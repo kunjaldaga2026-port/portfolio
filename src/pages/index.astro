@@ -1,0 +1,66 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Portrait from '../components/Portrait.astro';
+const [profile] = await getCollection('profile');
+const [copy] = await getCollection('site');
+const commercial = (await getEntry('images', 'look-12'))!.data;
+const fashion = (await getEntry('images', 'look-13'))!.data;
+---
+
+<Base
+  title={`${profile.data.name} | Commercial & Fashion Model`}
+  description={copy.data.entry.description}
+  entry
+>
+  <main id="main" class="split-entry" data-enter>
+    <h1 class="sr-only">{profile.data.name} — Commercial and fashion model</h1>
+    <a href="/commercial" class="entry-column entry-commercial">
+      <div class="entry-top">
+        <span class="eyebrow">{profile.data.name}</span>
+        <span class="entry-index" aria-hidden="true">
+          01 / 02
+        </span>
+      </div>
+      <div class="entry-picture">
+        <Portrait
+          image={commercial}
+          sizes="(max-width: 359px) calc(100vw - 40px), (max-width: 767px) 320px, 360px"
+          eager
+        />
+      </div>
+      <div class="entry-copy">
+        <h2 id="commercial-title">Commercial</h2>
+        <p>{copy.data.entry.commercialLead}</p>
+        <span class="button" id="commercial-action">
+          Enter Commercial <span aria-hidden="true">↗</span>
+        </span>
+      </div>
+    </a>
+    <a href="/fashion" class="entry-column entry-fashion">
+      <div class="entry-top">
+        <span class="entry-index" aria-hidden="true">
+          02 / 02
+        </span>
+        <span class="eyebrow">Based in {profile.data.city}</span>
+      </div>
+      <div class="entry-picture">
+        <Portrait
+          image={fashion}
+          sizes="(max-width: 359px) calc(100vw - 40px), (max-width: 767px) 320px, 360px"
+          eager
+        />
+        <span class="image-corner" aria-hidden="true">
+          F.
+        </span>
+      </div>
+      <div class="entry-copy">
+        <h2 id="fashion-title">Fashion</h2>
+        <p>{copy.data.entry.fashionLead}</p>
+        <span class="button button-outline" id="fashion-action">
+          Enter Fashion <span aria-hidden="true">↗</span>
+        </span>
+      </div>
+    </a>
+  </main>
+</Base>

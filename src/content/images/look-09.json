@@ -1,0 +1,28 @@
+{
+  "id": "look-09",
+  "src": "/images/commercial-chaitanya-greens.webp",
+  "alt": "Two views of Kunjal Daga in a white blazer using her phone on a terrace at Chaitanya Greens",
+  "category": "commercial",
+  "shootTitle": "Chaitanya Greens",
+  "photographer": "[PHOTOGRAPHER]",
+  "year": "[YEAR]",
+  "featured": true,
+  "width": 707,
+  "height": 1280,
+  "focalPoint": {
+    "x": 50,
+    "y": 0
+  },
+  "media": [
+    {
+      "type": "instagram",
+      "url": "https://www.instagram.com/reel/DaF3UIdjr84/"
+    },
+    {
+      "type": "instagram",
+      "url": "https://www.instagram.com/reel/DZRWztGTGzi/"
+    }
+  ],
+  "source": "assests/chaitanya-greens.png",
+  "minimumLongEdge": 1280
+}

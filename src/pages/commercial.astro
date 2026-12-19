@@ -1,0 +1,92 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Portrait from '../components/Portrait.astro';
+import MediaLightbox from '../components/MediaLightbox.astro';
+import '../styles/commercial.css';
+const [profile] = await getCollection('profile');
+const [site] = await getCollection('site');
+const copy = site.data.commercial;
+const images = (await getCollection('images'))
+  .filter(({ data }) => data.category === 'commercial')
+  .sort((a, b) => a.data.id.localeCompare(b.data.id));
+const hero = images[0].data;
+const gallery = images.slice(1, 5);
+const gallerySizes =
+  '(max-width: 700px) calc((100vw - 56px) / 2), (max-width: 767px) calc((100vw - 80px) / 2), (max-width: 1000px) calc((100vw - 112px) / 4), (max-width: 1280px) calc((100vw - 160px) / 4), 280px';
+---
+
+<Base
+  title={`${profile.data.name} | ${copy.title}`}
+  description={copy.description}
+>
+  <Header profile={profile.data} commercial />
+  <main id="main" class="wrap commercial-main">
+    <section
+      class="commercial-hero"
+      data-enter
+      aria-labelledby="commercial-heading"
+    >
+      <div class="commercial-intro">
+        <p class="eyebrow">{copy.kicker}</p>
+        <h1 id="commercial-heading">{copy.heading}</h1>
+        <p class="commercial-lead">{copy.lead}</p>
+        <a href="/contact" class="button">
+          Let’s talk <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div class="commercial-portrait">
+        <Portrait
+          image={hero}
+          sizes="(max-width: 439px) calc(100vw - 40px), 400px"
+          eager
+        />
+        <span class="image-corner" aria-hidden="true">
+          C.
+        </span>
+      </div>
+    </section>
+    <section class="commercial-work" aria-labelledby="work-heading">
+      <h2 id="work-heading">Selected work</h2>
+      <div class="commercial-gallery">
+        {gallery.map(({ data: image }, index) => (
+          <figure data-gallery-item>
+            {image.media?.length ? (
+              <button
+                type="button"
+                class="commercial-card"
+                data-lightbox-open
+                data-gallery-index={index}
+                aria-haspopup="dialog"
+                aria-label={`View reel: ${image.shootTitle}${image.media.length > 1 ? `, ${image.media.length} items` : ''}`}
+              >
+                <Portrait image={image} sizes={gallerySizes} />
+                {image.media.length > 1 && (
+                  <span class="tile-media-indicator" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </span>
+                )}
+                <span class="commercial-card-label">
+                  View reel <span aria-hidden="true">▷</span>
+                </span>
+              </button>
+            ) : (
+              <Portrait image={image} sizes={gallerySizes} />
+            )}
+          </figure>
+        ))}
+      </div>
+      <div class="work-links">
+        <a href="/fashion">
+          Explore fashion <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+    <MediaLightbox images={gallery} />
+  </main>
+  <Footer profile={profile.data} />
+</Base>

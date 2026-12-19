@@ -1,0 +1,26 @@
+{
+  "id": "look-04",
+  "src": "/images/fashion-shoot-04-yellow.webp",
+  "alt": "Seated model wearing a yellow embroidered outfit against a warm yellow backdrop",
+  "category": "fashion",
+  "shootTitle": "House of Kashmir",
+  "photographer": "[PHOTOGRAPHER]",
+  "year": "[YEAR]",
+  "featured": true,
+  "width": 1052,
+  "height": 1600,
+  "focalPoint": {
+    "x": 50,
+    "y": 20
+  },
+  "media": [
+    {
+      "type": "instagram",
+      "url": "https://www.instagram.com/reel/DJoNIKPzgCA/"
+    },
+    {
+      "type": "instagram",
+      "url": "https://www.instagram.com/reel/DIloWv_zD4U/"
+    }
+  ]
+}

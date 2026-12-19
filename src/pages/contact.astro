@@ -1,0 +1,158 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { validEndpoint } from '../lib/contact-schema';
+import '../styles/contact.css';
+const [profile] = await getCollection('profile');
+const [site] = await getCollection('site');
+const copy = site.data.contact;
+const { bookingEmail } = profile.data;
+const endpoint =
+  import.meta.env.FORM_ENDPOINT ||
+  (bookingEmail ? `https://formsubmit.co/${bookingEmail}` : '');
+if (endpoint && !validEndpoint(endpoint))
+  throw new Error('FORM_ENDPOINT must be an HTTPS URL without credentials.');
+const formSubmit =
+  endpoint && new URL(endpoint).origin === 'https://formsubmit.co';
+---
+
+<Base
+  title={`${profile.data.name} | ${copy.title}`}
+  description={copy.description}
+>
+  <Header profile={profile.data} />
+  <main id="main" class="wrap contact-main" data-enter>
+    <div class="contact-intro">
+      <p class="eyebrow">{copy.kicker}</p>
+      <h1>{copy.heading}</h1>
+      <p>{copy.lead}</p>
+      <span class="contact-location">Based in {profile.data.city}</span>
+    </div>
+    <form class="contact-form" action={endpoint || undefined} method="post">
+      <p class="form-note">Fields marked * are required.</p>
+      <div class="form-row">
+        <div class="field">
+          <label for="name">Name *</label>
+          <input
+            id="name"
+            name="name"
+            autocomplete="name"
+            maxlength="100"
+            required
+            aria-describedby="name-error"
+          />
+          <p id="name-error" class="field-error"></p>
+        </div>
+        <div class="field">
+          <label for="email">Email *</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="254"
+            required
+            aria-describedby="email-error"
+          />
+          <p id="email-error" class="field-error"></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="company">
+          Company <span>(optional)</span>
+        </label>
+        <input
+          id="company"
+          name="company"
+          autocomplete="organization"
+          maxlength="150"
+          aria-describedby="company-error"
+        />
+        <p id="company-error" class="field-error"></p>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="projectType">Project type *</label>
+          <select
+            id="projectType"
+            name="projectType"
+            required
+            aria-describedby="projectType-error"
+          >
+            <option value="">Select a project</option>
+            <option value="commercial">Commercial</option>
+            <option value="fashion">Fashion</option>
+            <option value="beauty">Beauty</option>
+            <option value="corporate">Corporate</option>
+            <option value="other">Other</option>
+          </select>
+          <p id="projectType-error" class="field-error"></p>
+        </div>
+        <div class="field">
+          <label for="date">
+            Date <span>(optional)</span>
+          </label>
+          <input
+            id="date"
+            name="date"
+            type="date"
+            aria-describedby="date-error"
+          />
+          <p id="date-error" class="field-error"></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="message">Message *</label>
+        <textarea
+          id="message"
+          name="message"
+          rows="5"
+          minlength="10"
+          maxlength="5000"
+          required
+          aria-describedby="message-hint message-error"
+        ></textarea>
+        <p id="message-hint" class="field-hint">
+          Include location, usage and any details about your shoot.
+        </p>
+        <p id="message-error" class="field-error"></p>
+      </div>
+      <div class="honeypot" aria-hidden="true">
+        <label for="website">Leave this field empty</label>
+        <input
+          id="website"
+          name={formSubmit ? '_honey' : 'website'}
+          tabindex="-1"
+          autocomplete="off"
+        />
+      </div>
+      {formSubmit && (
+        <p class="form-note">
+          FormSubmit delivers your enquiry by email. You may be asked to
+          complete a spam check.
+        </p>
+      )}
+      <button
+        type="submit"
+        class="button"
+        disabled
+        name={formSubmit ? '_subject' : undefined}
+        value={
+          formSubmit ? `Booking enquiry for ${profile.data.name}` : undefined
+        }
+      >
+        Send enquiry <span aria-hidden="true">↗</span>
+      </button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+      <noscript>
+        <p>Enable JavaScript to validate and send your enquiry.</p>
+      </noscript>
+    </form>
+  </main>
+  <Footer profile={profile.data} />
+</Base>
+<script>
+  import '../scripts/contact';
+</script>

@@ -1,0 +1,16 @@
+{
+  "id": "look-05",
+  "src": "/images/look-05.webp",
+  "alt": "Gray image placeholder for fashion look 05",
+  "category": "fashion",
+  "shootTitle": "[SHOOT TITLE]",
+  "photographer": "[PHOTOGRAPHER]",
+  "year": "[YEAR]",
+  "featured": false,
+  "width": 1440,
+  "height": 1920,
+  "focalPoint": {
+    "x": 50,
+    "y": 20
+  }
+}

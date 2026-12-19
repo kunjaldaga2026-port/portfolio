@@ -1,0 +1,18 @@
+{
+  "id": "look-01",
+  "src": "/images/fashion-shoot-01.webp",
+  "alt": "Seated portrait in an embroidered gold outfit beside warm curtains",
+  "category": "fashion",
+  "shootTitle": "The royal Affair",
+  "photographer": "[PHOTOGRAPHER]",
+  "year": "[YEAR]",
+  "featured": true,
+  "width": 1254,
+  "height": 1254,
+  "focalPoint": {
+    "x": 55,
+    "y": 20
+  },
+  "minimumLongEdge": 1254,
+  "allowSquareSource": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "look-11",
+  "src": "/images/look-11.webp",
+  "alt": "Gray image placeholder for corporate look 11",
+  "category": "commercial",
+  "shootTitle": "[SHOOT TITLE]",
+  "photographer": "[PHOTOGRAPHER]",
+  "year": "[YEAR]",
+  "featured": true,
+  "width": 1440,
+  "height": 1920,
+  "focalPoint": {
+    "x": 50,
+    "y": 20
+  }
+}

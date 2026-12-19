@@ -1,0 +1,24 @@
+{
+  "id": "look-10",
+  "src": "/images/commercial-barn-villa.webp",
+  "alt": "The Barn Villa sign glowing gold beneath a wood-panelled ceiling",
+  "category": "commercial",
+  "shootTitle": "Barn Villa",
+  "photographer": "[PHOTOGRAPHER]",
+  "year": "[YEAR]",
+  "featured": true,
+  "width": 1170,
+  "height": 1381,
+  "focalPoint": {
+    "x": 50,
+    "y": 50
+  },
+  "media": [
+    {
+      "type": "instagram",
+      "url": "https://www.instagram.com/reel/Dcr9tdhI7hR/"
+    }
+  ],
+  "source": "assests/WhatsApp Image 2026-12-19 at 13.24.04.jpeg",
+  "minimumLongEdge": 1381
+}

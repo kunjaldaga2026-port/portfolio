@@ -1,0 +1,30 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.legacy/
+venv/
+.taste-skill/chrome*/
+test-results/
+playwright-report/
+.DS_Store
+.idea/
+.impeccable/
+.taste-skill/
+reports/
+assests/*
+!assests/chaitanya-greens.png
+!assests/WhatsApp Image 2026-12-19 at 13.24.04.jpeg
+!assests/WhatsApp Image 2026-12-19 at 14.09.22.jpeg
+public/images/*-480.webp
+public/images/*-720.webp
+public/images/*-960.webp
+public/images/*-1440.webp
+public/images/share*.jpg
+public/images/look-05.webp
+public/images/look-11.webp
+public/images/commercial-chaitanya-business-park.webp
+public/images/commercial-chaitanya-greens.webp
+public/images/commercial-barn-villa.webp
